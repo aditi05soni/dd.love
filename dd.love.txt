@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday My Love 🐱💕</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #ffeef5;
+    color: #333;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-weight: 700;
+  }
+
+  .hero {
+    padding: 50px 20px;
+    background: #ffb6d9;
+    color: white;
+    position: relative;
+  }
+
+  .paw {
+    position: absolute;
+    width: 60px;
+    opacity: 0.2;
+    animation: float 4s infinite ease-in-out;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+  }
+
+  .gallery img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin: 10px;
+    border: 3px solid #ff8ecf;
+  }
+
+  .section {
+    padding: 50px 20px;
+  }
+
+  .popup-btn, .game-btn {
+    background: #ff8ecf;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    font-size: 18px;
+  }
+
+  .popup {
+    display: none;
+    background: white;
+    border: 2px solid #ff8ecf;
+    padding: 20px;
+    width: 80%;
+    max-width: 350px;
+    border-radius: 20px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  }
+
+  #closePopup {
+    margin-top: 10px;
+  }
+
+  /* Memory Game */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 80px);
+    grid-gap: 10px;
+    justify-content: center;
+  }
+  .card {
+    width: 80px;
+    height: 80px;
+    background: #ffb6d9;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Happy Birthday, My Love 🐱💕</h1>
+  <p>You’re the cutest part of my world!</p>
+</div>
+
+<div class="section">
+  <h2>🐾 Photo Gallery</h2>
+  <div class="gallery" id="gallery">
+    <!-- Add your photos here -->
+    <img src="/mnt/data/Snapchat-693872545.jpg" />
+    <img src="/mnt/data/Snapchat-84443592.jpg" />
+    <img src="/mnt/data/Snapchat-547055546.jpg" />
+    <img src="/mnt/data/Snapchat-662847842.jpg" />  
+    <img src="/mnt/data/Snapchat-903803711.jpg" />
+    <img src="/mnt/data/Snapchat-1094280841.jpg" />
+    <img src="/mnt/data/Snapchat-1416157618.jpg" />
+    <img src="/mnt/data/Snapchat-693872545.jpg" />
+    <img src="/mnt/data/Snapchat-84443592.jpg" />
+    <img src="/mnt/data/Snapchat-547055546.jpg" />
+  </div>
+</div>
+
+<div class="section">
+  <h2>💌 Click for a Cute Message</h2>
+  <button class="popup-btn" onclick="showPopup()">Open Message</button>
+</div>
+
+<div class="popup" id="popup">
+  <h3>Meow! 🐱</h3>
+  <p>You make my heart purr every day. I love you endlessly. 💕</p>
+  <button class="popup-btn" id="closePopup" onclick="closePopup()">Close</button>
+</div>
+
+<div class="section">
+  <h2>🎮 Mini Game – Memory Match</h2>
+  <button class="game-btn" onclick="startGame()">Start Game</button>
+  <div class="memory-grid" id="memoryGame" style="margin-top:20px;"></div>
+</div>
+
+<script>
+// Popup
+function showPopup() {
+  document.getElementById("popup").style.display = "block";
+}
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+// Memory Game
+let emojis = ["🐱", "🐱", "💕", "💕", "🎁", "🎁", "😺", "😺"]; 
+let gameStarted = false;
+function startGame() {
+  const grid = document.getElementById("memoryGame");
+  grid.innerHTML = "";
+  emojis.sort(() => 0.5 - Math.random());
+  emojis.forEach((emoji) => {
+    let card = document.createElement("div");
+    card.className = "card";
+    card.dataset.value = emoji;
+    card.onclick = flipCard;
+    grid.appendChild(card);
+  });
+  gameStarted = true;
+}
+
+let firstCard = null,
+  secondCard = null;
+
+function flipCard() {
+  if (!gameStarted || this.innerHTML !== "") return;
+  this.innerHTML = this.dataset.value; 
+  if (!firstCard) {
+    firstCard = this;
+  } else {
+    secondCard = this;
+    if (firstCard.dataset.value === secondCard.dataset.value) {
+      firstCard = null;
+      secondCard = null;
+    } else {
+      setTimeout(() => {
+        firstCard.innerHTML = "";
+        secondCard.innerHTML = "";
+        firstCard = null;
+        secondCard = null;
+      }, 800);
+    }
+  }
+}
+</script>
+
+  
+<div class="section" style="background:#ffe0ef;">
+  <h2>🐱💕 Our Story</h2>
+  <p>
+    From the very first moment we started talking, something in my heart purred like a tiny happy cat.
+    Every day with you feels soft, warm, and safe — like being wrapped inside a fluffy blanket. 💗🐾<br><br>
+    You’re not just my love… you’re the comfort I run to, the smile I didn’t know I was missing,
+    and the magic that makes ordinary days feel special. I adore you — your voice, your smile,
+    your silly jokes, your little moods, everything that makes you <b>you</b>.
+    I’m grateful for every moment, every memory, and every version of you that I get to love. 💕
+  </p>
+</div>
+
+<div class="section">
+  <h2>🎁 Surprise Love Letter</h2>
+  <button class="popup-btn" onclick="showLetter()">Open Letter</button>
+</div>
+
+<div class="popup" id="loveLetter">
+  <h3>My Love Letter For You 💌</h3>
+  <p>
+    My love, if I could hold your heart for just one second, I would fill it with all the warmth you’ve
+    ever given me — ten times over. You deserve softness, peace, affection, and all the happiness the
+    world can offer. And I want to be the person who gives you every bit of that. 💗<br><br>
+    Thank you for being the reason I smile randomly at my phone… for making even quiet moments feel
+    full… and for choosing me in ways big, small, and invisible. I love the way you love — gently,
+    deeply, fully — and I promise I’ll love you the same, always.<br><br>
+    You’re my favorite person. My comfort. My home. My forever. 🐱💕
+  </p>
+  <button class="popup-btn" onclick="closeLetter()">Close class="popup-btn" onclick="closeLetter()">Close</button>
+</div>
+
+<div class="section" style="background:#ffe0ef;">
+  <h2>⏳ Birthday Countdown</h2>
+  <h3 id="countdown">Loading...</h3>
+</div>
+
+<script>
+// Love Letter Popup
+function showLetter(){ document.getElementById('loveLetter').style.display='block'; }
+function closeLetter(){ document.getElementById('loveLetter').style.display='none'; }
+
+// Countdown
+let target = new Date('2025-11-21 00:00:00').getTime();
+setInterval(()=>{
+  let now = new Date().getTime();
+  let diff = target - now;
+  if(diff < 0){ document.getElementById('countdown').innerHTML = "Happy Birthday! 🎉"; return; }
+  let d = Math.floor(diff/(1000*60*60*24));
+  let h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  let m = Math.floor((diff%(1000*60*60))/(1000*60));
+  let s = Math.floor((diff%(1000*60))/1000);
+  document.getElementById('countdown').innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+},1000);
+</script>
+
+  
+<div class="section">
+  <h2>🎧 Voice Notes (VNs)</h2>
+  <p>Tap to listen to cute messages 💕</p>
+
+  <div style="margin:20px auto; max-width:300px;">
+    <h3>VN 1 🐱💗</h3>
+    <audio controls>
+      <source src="/mnt/data/Standard recording 3.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <div style="margin:20px auto; max-width:300px;">
+    <h3>VN 2 😽💕</h3>
+    <audio controls>
+      <source src="/mnt/data/Standard recording 1.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+</div>
+
+</body>
+</html>
+// DD Love Android App Setup
+// Online-only, private, cat-theme splash screen
+
+// MainActivity.java
+package com.ddlove.app;
+
+import android.os.Bundle;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+    private WebView webView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        webView = findViewById(R.id.webview);
+        webView.setWebViewClient(new WebViewClient());
+
+        WebSettings webSettings = webView.getSettings();
+        webSettings.setJavaScriptEnabled(true);
+
+        // Replace YOUR_URL with your website link
+        webView.loadUrl("https://your-private-ddlove-site.com");
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView.canGoBack()) {
+            webView.goBack();
+        } else {
+            super.onBackPressed();
+        }
+    }
+}
+
+// activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <WebView
+        android:id="@+id/webview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</RelativeLayout>
+
+// SplashActivity.java
+package com.ddlove.app;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.Handler;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class SplashActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.splash_screen);
+
+        new Handler().postDelayed(() -> {
+            startActivity(new Intent(SplashActivity.this, MainActivity.class));
+            finish();
+        }, 2000); // 2 sec
+    }
+}
+
+// splash_screen.xml
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ffeef5">
+
+    <ImageView
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_centerInParent="true"
+        android:src="@drawable/cat_logo" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="350dp"
+        android:text="Made for Love"
+        android:textColor="#ff8ecf"
+        android:textSize="20sp"
+        android:fontFamily="sans-serif-medium"/>
+
+</RelativeLayout>
+
+// AndroidManifest.xml additions
+<application
+    ...
+    android:theme="@style/Theme.App.Starting">
+
+    <activity android:name=".SplashActivity">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+    </activity>
+
+    <activity android:name=".MainActivity" />
+
+</application>
+
+// NOTE: Replace `@drawable/cat_logo` with your cat-theme icon. Let me know if you want me to design it.
